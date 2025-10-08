@@ -179,16 +179,15 @@ const ModelTrainer = ({ onModelTrained }) => {
   };
 
   const getProgressPercentage = () => {
-    if (!trainingProgress) return 0;
+  if (!trainingProgress) return 0;
 
-    const epochProgress =
-      trainingProgress.epoch / trainingProgress.total_epochs;
-    const batchProgress =
-      trainingProgress.batch / Math.max(trainingProgress.total_batches, 1);
-    const currentEpochProgress = batchProgress / trainingProgress.total_epochs;
+  const { epoch, total_epochs, batch, total_batches } = trainingProgress;
 
-    return Math.min(100, (epochProgress + currentEpochProgress) * 100);
-  };
+  const completedEpochProgress = (epoch - 1) / total_epochs;
+  const currentEpochProgress = (batch / Math.max(total_batches, 1)) / total_epochs;
+
+  return Math.min(100, (completedEpochProgress + currentEpochProgress) * 100);
+};
 
   return (
     <div className='card p-6 space-y-6'>
